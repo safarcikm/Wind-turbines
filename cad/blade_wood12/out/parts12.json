@@ -1,0 +1,62 @@
+{
+ "W1_upper_half": {
+  "volume_dm3": 79.461,
+  "mass_kg": 49.11,
+  "valid": true
+ },
+ "W2_lower_half": {
+  "volume_dm3": 67.446,
+  "mass_kg": 41.68,
+  "valid": true
+ },
+ "C1_carbon_upper": {
+  "volume_dm3": 2.652,
+  "mass_kg": 4.61,
+  "valid": true
+ },
+ "C2_carbon_lower": {
+  "volume_dm3": 2.647,
+  "mass_kg": 4.6,
+  "valid": true
+ },
+ "S1_studs": {
+  "volume_dm3": 3.248,
+  "mass_kg": 25.5,
+  "valid": true
+ },
+ "B1_root_bulkhead": {
+  "volume_dm3": 0.508,
+  "mass_kg": 0.96,
+  "valid": true
+ },
+ "L1_tip_receptor": {
+  "volume_dm3": 0.184,
+  "mass_kg": 1.45,
+  "valid": true
+ },
+ "L2_down_conductor": {
+  "volume_dm3": 0.576,
+  "mass_kg": 2.31,
+  "valid": true
+ },
+ "P1_balance_cartridge": {
+  "volume_dm3": 0.118,
+  "mass_kg": 0.71,
+  "valid": true
+ },
+ "E1_LEP": {
+  "volume_dm3": 0.264,
+  "mass_kg": 0.3,
+  "valid": true
+ },
+ "_check": {
+  "outer_upper_dm3": 197.05,
+  "outer_lower_dm3": 138.37,
+  "strip_U_inside_dm3": 2.652,
+  "strip_L_inside_dm3": 2.647,
+  "halves_overlap_dm3": 0.0,
+  "outer_area_m2": 12.69
+ },
+ "_total_modelled_kg": 131.2,
+ "_sheath_topcoat_kg_est": null
+}

@@ -7,3 +7,4 @@ cad/nacelle_w/out/NW1-assembly.step
 cad/yaw/out/png/
 cad/yaw/out/*_log.txt
 analysis/turbine_6kw/results/dlc6/ts_*.npz
+cad/blade_wood12/out/NW12-000_wood_blade_assembly.step

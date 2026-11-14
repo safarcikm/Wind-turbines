@@ -113,7 +113,7 @@ def wood_volume(o):
     return None
 
 
-def run_build(D, kind, tc_pts, sp="DF"):
+def run_build(D, kind, tc_pts, sp="DF", keep=False):
     sm = SM8 * (D / 8) ** 4
     for _ in range(3):                     # gravity edge DEL follows the blade's own static moment
         restore()
@@ -126,7 +126,8 @@ def run_build(D, kind, tc_pts, sp="DF"):
             o["governing"] = max(o["max_util"], key=o["max_util"].get)
         else:
             o = dict(carved=T.carved, hybrid=T.hybrid, shell=T.shell)[kind](sp)
-            o.pop("stations", None)
+            if not keep:
+                o.pop("stations", None)
         new = o["static_moment_kgm"]
         if abs(new - sm) / sm < 0.03:
             break

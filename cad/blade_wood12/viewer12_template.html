@@ -1,0 +1,164 @@
+<title>NW12 Wooden Blade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: workshop drawing sheet — 3D stage left, title block + parts list right; stacks on phones */
+:root {
+  --paper: #eef1f2; --panel: #f8f9f9; --ink: #1d2427; --muted: #5d686d; --rule: #c9d0d3;
+  --accent: #b5652a; --stage: #dfe5e7; --focus: #1f6f8b;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #161b1d; --panel: #1d2326; --ink: #e5eaec; --muted: #9aa6ab; --rule: #333d41;
+  --accent: #e08a4a; --stage: #12171a; --focus: #63b3cf; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #161b1d; --panel: #1d2326; --ink: #e5eaec; --muted: #9aa6ab; --rule: #333d41;
+  --accent: #e08a4a; --stage: #12171a; --focus: #63b3cf; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); gap: 16px; height: 100%;
+  padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+.stage { position: relative; min-width: 0; min-height: 420px; background: var(--stage); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+#c { display: block; width: 100%; height: 100%; touch-action: none; }
+.views { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: 500 12px var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 6px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.scale { position: absolute; left: 10px; bottom: 10px; font: 12px var(--mono); color: var(--muted); }
+aside { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.block { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 14px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 12.5px; margin: 0; line-height: 1.45; }
+.tb { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 12px; font-size: 12.5px; }
+.tb dt { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; padding-top: 2px; }
+.tb dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.lbl { text-transform: uppercase; letter-spacing: .07em; font-size: 10.5px; color: var(--muted); margin: 0 0 8px; }
+.parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.parts li { display: grid; grid-template-columns: 16px 14px 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.parts li:first-child { border-top: 0; }
+.sw { width: 14px; height: 14px; border-radius: 2px; border: 1px solid rgba(0,0,0,.25); }
+.code { font: 500 12px var(--mono); color: var(--accent); }
+.pn { min-width: 0; } .pn b { font-weight: 500; display: block; font-size: 13px; } .pn span { color: var(--muted); font-size: 11.5px; }
+.kg { font: 12px var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.parts label { display: contents; cursor: pointer; }
+input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+.slider { display: grid; gap: 6px; } input[type=range] { width: 100%; accent-color: var(--accent); }
+.rd { font: 12px var(--mono); color: var(--ink); }
+.note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+@media (max-width: 820px) { .wrap { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; } .stage { height: 62vh; } aside { overflow: visible; } }
+</style>
+
+<div class="wrap">
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the wooden blade"></canvas>
+    <div class="views" role="toolbar" aria-label="Views">
+      <button id="v-iso" type="button">Iso</button>
+      <button id="v-root" type="button">Root face</button>
+      <button id="v-plan" type="button">Planform</button>
+      <button id="v-tip" type="button">Tip</button>
+      <button id="explode" type="button" aria-pressed="false">Explode halves</button>
+    </div>
+    <div class="scale" id="scale">drag to orbit · wheel or pinch to zoom · right-drag to pan</div>
+  </div>
+  <aside>
+    <div class="block">
+      <h1>NW12 wooden blade, Ø12 m rotor</h1>
+      <p class="sub">Carved Douglas fir with pultruded carbon strips, glass sheath, glued-in root studs. Doc 43, from the doc 42 hybrid sizing.</p>
+      <dl class="tb">
+        <dt>Length</dt><dd>5 400 mm (r 600 → 6 000)</dd>
+        <dt>Max chord</dt><dd>737 mm at r 1 140</dd>
+        <dt>Root</dt><dd>Ø414, 22 × M20, PCD 360</dd>
+        <dt>Mass</dt><dd id="mass">—</dd>
+        <dt>Speed</dt><dd>87 rpm rated, tip 55 m/s</dd>
+      </dl>
+    </div>
+    <div class="block slider">
+      <p class="lbl">Section cut along the span</p>
+      <input id="cut" type="range" min="500" max="5900" step="10" value="500" aria-label="Section cut radius">
+      <div class="rd" id="cutv">no cut</div>
+      <p class="note">Drag right to cut away the root end and look into the cavity, the carbon strips and the root block (best in the Iso or Root face view).</p>
+    </div>
+    <div class="block">
+      <p class="lbl">Parts</p>
+      <ul class="parts" id="parts"></ul>
+    </div>
+    <p class="note">Not modelled as solids: glass sheath 2 × 300 g/m² (≈14.5 kg), PU topcoat (≈3.8 kg), lamella glue lines. They are in the mass total.</p>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const PARTS = /*__PARTS__*/[];
+const SHEATH_KG = 14.5, TOPCOAT_KG = 3.8;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f767b, 0.55));
+const dl = new THREE.DirectionalLight(0xffffff, 0.6); dl.position.set(2, 4, 3); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff, 0.25); dl2.position.set(-3, -2, -2); scene.add(dl2);
+const clip = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+const group = new THREE.Group(); scene.add(group);
+// model frame (mm): x chord, y thickness, z span  ->  scene (m): X span, Y thickness, Z chord
+const objs = {};
+let total = SHEATH_KG + TOPCOAT_KG;
+PARTS.forEach(p => {
+  const n = p.v.length / 3, pos = new Float32Array(p.v.length);
+  for (let k = 0; k < n; k++) { pos[3*k] = p.v[3*k+2] / 1000; pos[3*k+1] = p.v[3*k+1] / 1000; pos[3*k+2] = p.v[3*k] / 1000; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(p.i); g.computeVertexNormals();
+  const wood = p.code.startsWith('W');
+  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...p.color), roughness: wood ? 0.75 : 0.45,
+    metalness: /S1|L1|L2|P1/.test(p.code) ? 0.6 : 0.05, side: THREE.DoubleSide, clippingPlanes: [clip],
+    polygonOffset: /C1|C2|E1/.test(p.code), polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const m = new THREE.Mesh(g, mat); m.userData = p; group.add(m); objs[p.key] = m; total += p.mass;
+  const li = document.createElement('li');
+  const id = 'p-' + p.code;
+  li.innerHTML = `<label for="${id}"><input id="${id}" type="checkbox" checked><span class="sw" style="background:rgb(${p.color.map(c => Math.round(c*255)).join(',')})"></span>` +
+    `<span class="code">${p.code}</span><span class="pn"><b>${p.name}</b><span>${p.note}</span></span></label><span class="kg">${p.mass.toFixed(1)} kg</span>`;
+  li.querySelector('input').addEventListener('change', e => { m.visible = e.target.checked; });
+  document.getElementById('parts').appendChild(li);
+});
+document.getElementById('mass').textContent = `≈ ${Math.round(total)} kg incl. sheath`;
+const target = new THREE.Vector3(3.3, 0, 0.05);
+function view(pos, up) { resize(); const k = Math.max(1, 1.3 / camera.aspect); camera.position.copy(pos.clone().sub(target).multiplyScalar(k).add(target)); camera.up.set(...(up || [0, 1, 0])); controls.target.copy(target); controls.update(); }
+const VIEWS = {
+  'v-iso': () => view(new THREE.Vector3(-0.9, 6.6, 7.4)),
+  'v-plan': () => view(new THREE.Vector3(3.3, 9.5, 0.05), [0, 0, -1]),
+  'v-root': () => { camera.position.set(-1.6, 0.25, 0.25); camera.up.set(0, 1, 0); controls.target.set(0.6, 0, 0); controls.update(); },
+  'v-tip': () => { camera.position.set(7.4, 0.6, 1.0); camera.up.set(0, 1, 0); controls.target.set(5.6, 0, 0); controls.update(); },
+};
+Object.entries(VIEWS).forEach(([id, f]) => document.getElementById(id).addEventListener('click', f));
+let exploded = false;
+document.getElementById('explode').addEventListener('click', e => {
+  exploded = !exploded; e.currentTarget.setAttribute('aria-pressed', exploded);
+  const d = exploded ? 0.22 : 0;
+  ['W1_upper_half', 'C1_carbon_upper'].forEach(k => objs[k] && (objs[k].position.y = d));
+  ['W2_lower_half', 'C2_carbon_lower'].forEach(k => objs[k] && (objs[k].position.y = -d));
+});
+const cut = document.getElementById('cut'), cutv = document.getElementById('cutv');
+function setCut() {
+  const r = +cut.value; clip.constant = r <= 500 ? 1 : -r / 1000;
+  cutv.textContent = r <= 500 ? 'no cut' : `cut at r = ${r} mm`;
+}
+cut.addEventListener('input', setCut);
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+}
+function bg() { scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--stage').trim() || '#dfe5e7'); }
+bg(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', bg);
+new MutationObserver(bg).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+VIEWS['v-iso']();
+(function loop() { resize(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+</script>
